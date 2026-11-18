@@ -17,7 +17,7 @@ namespace WebApp1.Controllers
         public IActionResult Index()
         {
             List<KitapTuru> objKitapTuruList = _uygulamaDbContext.KitapTurleri.ToList();
-            return View();
+            return View(objKitapTuruList);
         }
     }
 }
