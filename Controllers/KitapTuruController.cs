@@ -24,6 +24,13 @@ namespace WebApp1.Controllers
         {
             return View();
         }
+        [HttpPost]
+        public IActionResult Ekle(KitapTuru kitapTuru)
+        {
+            _uygulamaDbContext.KitapTurleri.Add(kitapTuru);
+            _uygulamaDbContext.SaveChanges(); // SaveChanges olmazsa veritabanına ekleme işlemi gerçekleşmez.
+            return RedirectToAction("Index", "KitapTuru");
+        }
 
     }
 }
