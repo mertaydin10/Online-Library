@@ -3,6 +3,9 @@ using WebApp1.Utility;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// Makineye ozel baglanti bilgisi (Git'e girmez, bkz. .gitignore)
+builder.Configuration.AddJsonFile("appsettings.Local.json", optional: true, reloadOnChange: true);
+
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
