@@ -37,5 +37,33 @@ namespace WebApp1.Controllers
             return View();
         }
 
+        public IActionResult Guncelle(int? id)
+        {
+            if(id == null || id == 0)
+            {
+                return NotFound();
+            }
+            KitapTuru? kitapTuruVt = _uygulamaDbContext.KitapTurleri.Find(id);
+            if (kitapTuruVt == null)
+            {
+                return NotFound(kitapTuruVt);
+            }
+            return View();
+        }
+        [HttpPost]
+        public IActionResult Guncelle(KitapTuru kitapTuru)
+        {
+            if (ModelState.IsValid)
+            {
+                _uygulamaDbContext.KitapTurleri.Add(kitapTuru);
+                _uygulamaDbContext.SaveChanges();
+                return RedirectToAction("Index", "KitapTuru");
+            }
+
+            return View();
+        }
+
+
+
     }
 }
