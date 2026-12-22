@@ -26,7 +26,7 @@
                 <a asp-controller="KitapTuru" asp-action="Guncelle" asp-route-id ="@kitapTuru.Id" type="button" class="btn btn-success" style="width: 150px;">Güncelle</a>
                 </td>
                 <td>
-                <a asp-controller="KitapTuru" asp-action="Sil" type="button" class="btn btn-danger" style="width: 150px;" >Sil</a>
+                <a asp-controller="KitapTuru" asp-action="Sil" asp-route-id="@kitapTuru.Id" type="button" class="btn btn-danger" style="width: 150px;" >Sil</a>
                 </td>
                 </tr>
             }

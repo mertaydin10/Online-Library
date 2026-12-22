@@ -63,6 +63,22 @@ namespace WebApp1.Controllers
             return View(kitapTuru);
         }
 
+        public IActionResult Sil(int? id)
+        {
+            if (id == null || id == 0)
+            {
+                return NotFound();
+            }
+            KitapTuru? kitapTuruVt = _uygulamaDbContext.KitapTurleri.Find(id);
+            if (kitapTuruVt == null)
+            {
+                return NotFound(kitapTuruVt);
+            }
+            return View(kitapTuruVt);
+        }
+
+
+
 
 
     }
