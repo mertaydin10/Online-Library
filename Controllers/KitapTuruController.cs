@@ -16,7 +16,7 @@ namespace WebApp1.Controllers
 
         public IActionResult Index()
         {
-            List<KitapTuru> objKitapTuruList = _uygulamaDbContext.KitapTurleri.ToList();
+            List<KitapTuru> objKitapTuruList = _uygulamaDbContext.KitapTurleri.OrderBy(k => k.Id).ToList();
             return View(objKitapTuruList);
         }
 
@@ -48,19 +48,19 @@ namespace WebApp1.Controllers
             {
                 return NotFound(kitapTuruVt);
             }
-            return View();
+            return View(kitapTuruVt);
         }
         [HttpPost]
         public IActionResult Guncelle(KitapTuru kitapTuru)
         {
             if (ModelState.IsValid)
             {
-                _uygulamaDbContext.KitapTurleri.Add(kitapTuru);
+                _uygulamaDbContext.KitapTurleri.Update(kitapTuru);
                 _uygulamaDbContext.SaveChanges();
                 return RedirectToAction("Index", "KitapTuru");
             }
 
-            return View();
+            return View(kitapTuru);
         }
 
 
