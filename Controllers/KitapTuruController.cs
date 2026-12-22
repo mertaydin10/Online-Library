@@ -77,6 +77,20 @@ namespace WebApp1.Controllers
             return View(kitapTuruVt);
         }
 
+        [HttpPost, ActionName("Sil")]
+        public IActionResult SilPOST(int? id)
+        {
+           KitapTuru? kitapTuru = _uygulamaDbContext.KitapTurleri.Find(id);
+
+            if (kitapTuru == null)
+            {
+                return NotFound();
+            }
+            _uygulamaDbContext.KitapTurleri.Remove(kitapTuru);
+            _uygulamaDbContext.SaveChanges();
+            return RedirectToAction("Index", "KitapTuru");
+        }
+
 
 
 
