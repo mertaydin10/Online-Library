@@ -1,4 +1,11 @@
 ﻿@model List<KitapTuru>
+
+@if (TempData["Basarili"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Basarili"]
+    </div>
+}
 <div class="container">
     <div class="row pt-3 pb-4">
         <div>
