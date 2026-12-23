@@ -31,6 +31,7 @@ namespace WebApp1.Controllers
             {
                 _uygulamaDbContext.KitapTurleri.Add(kitapTuru);
                 _uygulamaDbContext.SaveChanges();
+                TempData["Basarili"] = "Yeni Kitap turu basariyla eklendi!";
                 return RedirectToAction("Index", "KitapTuru");
             }
 
@@ -57,6 +58,7 @@ namespace WebApp1.Controllers
             {
                 _uygulamaDbContext.KitapTurleri.Update(kitapTuru);
                 _uygulamaDbContext.SaveChanges();
+                TempData["Basarili"] = "Kitap turu basariyla guncellendi!";
                 return RedirectToAction("Index", "KitapTuru");
             }
 
@@ -88,6 +90,7 @@ namespace WebApp1.Controllers
             }
             _uygulamaDbContext.KitapTurleri.Remove(kitapTuru);
             _uygulamaDbContext.SaveChanges();
+            TempData["Basarili"] = "Kitap turu basariyla silindi!";
             return RedirectToAction("Index", "KitapTuru");
         }
 
